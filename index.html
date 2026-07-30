@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Günün Sözü</title>
+<style>
+  :root{
+    --bg1: #fef6e4;
+    --bg2: #f3d2c1;
+    --card: #ffffff;
+    --text: #2b2b3a;
+    --muted: #6b6b80;
+    --accent: #f582ae;
+    --accent-dark: #d1477a;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  }
+  .card{
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 90%;
+    text-align:center;
+  }
+  .card h1{
+    font-size: 1.4rem;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  #quote{
+    font-size: 1.3rem;
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: opacity 0.25s ease;
+  }
+  #author{
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  button{
+    margin-top: 2rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  button:hover{ background: var(--accent-dark); transform: translateY(-2px); }
+  button:focus-visible{ outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>✨ Günün Sözü</h1>
+    <div id="quote">Bir söz görmek için butona bas!</div>
+    <div id="author"></div>
+    <button id="btn">Yeni Söz Göster</button>
+  </div>
+
+<script>
+  // Yeni bir söz eklemek için buraya bir satır eklemen yeterli.
+  const sozler = [
+    { soz: "Kod yazmayı öğrenmek, düşünmeyi öğrenmektir.", yazar: "Steve Jobs" },
+    { soz: "Basit olan her zaman zor olandan daha zekicedir.", yazar: "Anonim" },
+    { soz: "Hata yapmaktan korkma, hiç denememekten kork.", yazar: "Anonim" },
+    { soz: "Bugün attığın küçük bir commit, yarının büyük projesidir.", yazar: "Rafora" },
+    { soz: "En iyi öğrenme yöntemi, yaparak öğrenmektir.", yazar: "Anonim" },
+    { soz: "Bir satır kod, bin kelimeden değerlidir.", yazar: "Anonim" },
+  ];
+
+  const quoteEl = document.getElementById("quote");
+  const authorEl = document.getElementById("author");
+  const btn = document.getElementById("btn");
+
+  function yeniSozGoster() {
+    const rastgele = sozler[Math.floor(Math.random() * sozler.length)];
+    quoteEl.style.opacity = 0;
+    setTimeout(() => {
+      quoteEl.textContent = "\u201c" + rastgele.soz + "\u201d";
+      authorEl.textContent = "— " + rastgele.yazar;
+      quoteEl.style.opacity = 1;
+    }, 200);
+  }
+
+  btn.addEventListener("click", yeniSozGoster);
+</script>
+
+</body>
+</html>
